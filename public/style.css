@@ -1,0 +1,33 @@
+:root{
+	--bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#ff6b6b; --gap:12px;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f6f8fb;color:#0b1220}
+header{padding:20px 16px;background:linear-gradient(90deg,#fff 0%,#f1f5f9 100%);border-bottom:1px solid #e6eef7}
+header h1{margin:0;font-size:20px}
+main{padding:16px;max-width:1000px;margin:0 auto}
+#search{display:flex;gap:8px;margin-bottom:16px}
+#search input{flex:1;padding:10px 12px;border:1px solid #dfe7ef;border-radius:6px}
+#search button{padding:10px 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e6eef7;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card img.poster{width:100%;height:240px;object-fit:cover;background:#eee}
+.meta{padding:8px 10px;flex:1}
+.meta .title{margin:0;font-size:14px}
+.meta .year{margin:6px 0 0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;padding:8px;justify-content:space-between}
+.actions button{padding:6px 8px;border-radius:6px;border:1px solid #d7e1ec;background:#fff;cursor:pointer}
+#favoritesSection{margin-top:24px}
+@media (max-width:420px){.card img.poster{height:180px}}
+
+/* Modal styles for details */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-content{background:#fff;border-radius:10px;max-width:900px;width:95%;max-height:90vh;overflow:auto;position:relative;padding:18px}
+.modal-close{position:absolute;right:10px;top:8px;border:none;background:transparent;font-size:22px;cursor:pointer}
+.details-grid{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.details-poster img{width:100%;height:320px;object-fit:cover;border-radius:6px}
+.details-meta h2{margin:0 0 8px}
+.details-meta p{margin:6px 0}
+@media (max-width:700px){.details-grid{grid-template-columns:1fr}.details-poster img{height:220px}}
+

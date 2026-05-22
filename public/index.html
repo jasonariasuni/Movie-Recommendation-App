@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Movie Recommendation App</title>
+	<link rel="stylesheet" href="style.css">
+	</head>
+<body>
+	<header>
+		<h1>Movie Recommendation App</h1>
+		<p>Search movies and save favorites.</p>
+	</header>
+
+	<main>
+		<section id="search">
+			<input id="searchInput" placeholder="Search for movies..." aria-label="Search movies" />
+			<button id="searchBtn">Search</button>
+		</section>
+
+		<section id="resultsSection">
+			<h2>Results</h2>
+			<div id="results" class="grid"></div>
+		</section>
+
+		<section id="favoritesSection">
+			<h2>Favorites</h2>
+			<div id="favorites" class="grid"></div>
+		</section>
+	</main>
+
+	<template id="cardTemplate">
+		<div class="card">
+			<img class="poster" src="" alt="poster"/>
+			<div class="meta">
+				<h3 class="title"></h3>
+				<p class="year"></p>
+			</div>
+			<div class="actions">
+				<button class="details">Details</button>
+				<button class="fav">❤</button>
+			</div>
+		</div>
+	</template>
+
+	<script src="app.js"></script>
+</body>
+</html>
+

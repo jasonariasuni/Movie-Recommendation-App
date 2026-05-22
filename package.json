@@ -1,0 +1,21 @@
+{
+	"name": "movie-recommendation-app",
+	"version": "0.1.0",
+	"description": "Simple movie search and recommendation app",
+	"main": "server.js",
+	"scripts": {
+		"start": "node server.js",
+		"dev": "nodemon server.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "MIT",
+	"dependencies": {
+		"dotenv": "^16.0.0",
+		"express": "^4.18.0",
+		"node-fetch": "^2.6.7"
+	},
+	"devDependencies": {
+		"nodemon": "^3.1.14"
+	}
+}
