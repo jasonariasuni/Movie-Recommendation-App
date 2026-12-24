@@ -1,68 +1,49 @@
 # Movie Recommendation App
 
-A simple movie recommendation/search app with a frontend and Express backend. The backend proxies requests to a movie API using an API key stored in `.env`.
+Search for any movie, get a pick based on your mood, see ratings and where to watch it, and save your favorites.
 
-Project structure
+Built with Node, Express and plain HTML, CSS and JavaScript. There is no front end framework and no build step.
 
-```
-movie-recommendation-app/
-│
-├── server.js
-├── package.json
-├── .env
-├── .gitignore
-├── README.md
-│
-└── public/
-    ├── index.html
-    ├── style.css
-    ├── app.js
-    └── images/
-        └── placeholder.png
-```
+## Run it
 
-What Each File Does
+You need Node 18.11 or newer.
 
-- `server.js`: Runs the backend server using Express. Handles API requests and proxies to the movie API using the API key in `.env`.
-- `package.json`: Stores project info, dependencies, and scripts like `npm start`.
-- `.env`: Stores private info like your movie API key. Do not commit this file.
-- `.gitignore`: Lists files/folders to ignore (e.g. `.env`, `node_modules`).
-- `README.md`: This file.
-- `public/index.html`: Frontend HTML with the search bar, results, and favorites.
-- `public/style.css`: App styling.
-- `public/app.js`: Frontend logic: sends requests to the backend, displays movie cards, and manages favorites.
-- `public/images/placeholder.png`: Shown when a movie poster is missing.
+1. Install the packages:
 
-Simple Flow
+   ```bash
+   npm install
+   ```
 
-1. User searches for a movie
-2. `public/app.js` sends a request to `server.js`
-3. `server.js` uses the API key from `.env` to call the movie API
-4. Movie API returns data
-5. `server.js` sends cleaned data to `public/app.js`
-6. `public/app.js` displays movie cards in `index.html`
+2. Copy `.env.example` to `.env` and add your keys:
 
-Quick start
+   | Key | Needed? | What it does |
+   | --- | --- | --- |
+   | `MOVIE_API_KEY` | Yes | Search, plots, ratings and posters from [OMDb](https://www.omdbapi.com/apikey.aspx) |
+   | `TMDB_API_KEY` | No | "Where to watch" from [TMDB](https://www.themoviedb.org/settings/api) |
 
-1. Install dependencies:
+3. Start it, then open http://localhost:3000:
 
-```bash
-npm install
-```
+   ```bash
+   npm start
+   ```
 
-2. Create a `.env` file with your API key, e.g.:
+   `npm run dev` does the same and restarts when `server.js` changes.
 
-```
-MOVIE_API_KEY=your_api_key_here
-```
+## How it works
 
-3. Start the server:
+1. The browser sends a search to our own server, not to OMDb.
+2. `server.js` adds the secret key and asks OMDb. This keeps the key out of the browser.
+3. The server sends back only the fields the page needs.
+4. `app.js` turns each movie into a card.
 
-```bash
-npm start
-```
+Favorites are saved in the browser with `localStorage`, so there is no database.
 
-Notes
+| File | Job |
+| --- | --- |
+| `server.js` | Serves the page and has two routes: `/api/search?q=` and `/api/movie?id=` |
+| `public/app.js` | Search, favorites and the details window |
+| `public/picks.js` | The hand picked movies for each mood |
+| `public/motion.js` | Turns scroll position into CSS variables for the animations |
+| `public/style.css` | The look, and what each animation moves |
 
-- Make sure `.env` is listed in `.gitignore` before committing.
-- If you want, I can also scaffold a minimal `server.js` and frontend files next.
+The animations turn off for visitors whose device asks for reduced motion.

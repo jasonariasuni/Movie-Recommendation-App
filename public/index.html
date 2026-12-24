@@ -1,49 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<title>Movie Recommendation App</title>
+	<meta name="description" content="Search movies, pick one by mood and save your favorites.">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9202e'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23ffc53d'/%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=League+Gothic&display=swap">
 	<link rel="stylesheet" href="style.css">
-	</head>
+</head>
 <body>
-	<header>
-		<h1>Movie Recommendation App</h1>
-		<p>Search movies and save favorites.</p>
+	<!-- theater sign with the search box. motion.js splits the title into letters. -->
+	<header class="hero">
+		<nav>
+			<strong>Movie Recommendation App</strong>
+			<a href="#moods">Moods</a>
+			<a href="#favoritesSection">Favorites</a>
+		</nav>
+		<div class="sign">
+			<h1 id="signTitle">What are we watching tonight?</h1>
+			<form id="searchForm" role="search">
+				<input id="searchInput" type="search" placeholder="Search for a movie" aria-label="Search for a movie" required>
+				<button>Search</button>
+			</form>
+		</div>
 	</header>
 
 	<main>
-		<section id="search">
-			<input id="searchInput" placeholder="Search for movies..." aria-label="Search movies" />
-			<button id="searchBtn">Search</button>
-		</section>
-
-		<section id="resultsSection">
+		<!-- stays hidden until the first search -->
+		<section id="resultsSection" class="band" hidden>
 			<h2>Results</h2>
+			<p id="status" role="status"></p>
 			<div id="results" class="grid"></div>
 		</section>
 
-		<section id="favoritesSection">
+		<!-- film reel: scrolling down moves it sideways. app.js fills each list from picks.js. -->
+		<section id="moods" class="moods">
+			<div class="stage">
+				<div class="moods-head">
+					<h2>Not sure? Pick a mood.</h2>
+					<button id="surprise" class="button">Surprise me</button>
+				</div>
+				<div class="window">
+					<div class="reel">
+						<article class="frame" data-mood="laugh">
+							<svg viewBox="0 0 400 400" aria-hidden="true">
+								<circle cx="130" cy="120" r="26"/><circle cx="270" cy="120" r="26"/>
+								<g class="mouth"><path d="M60 190h280a140 140 0 0 1-280 0z"/><path class="white" d="M84 190h232v34H84z"/><ellipse class="red" cx="200" cy="300" rx="66" ry="26"/></g>
+							</svg>
+							<div><h3>Make me laugh</h3><ul></ul></div>
+						</article>
+						<article class="frame" data-mood="scream">
+							<svg viewBox="0 0 400 400" aria-hidden="true">
+								<path d="M100 30h200v340H100z"/>
+								<g class="eyes"><circle class="white" cx="178" cy="150" r="15"/><circle class="white" cx="226" cy="150" r="15"/><circle cx="181" cy="153" r="6"/><circle cx="223" cy="153" r="6"/></g>
+								<g class="door"><path class="red" d="M100 30h200v340H100z"/><path class="shade" d="M126 60h148v120H126zM126 210h148v130H126z"/><circle class="white" cx="280" cy="206" r="8"/></g>
+								<path d="M40 370h320v8H40z"/>
+							</svg>
+							<div><h3>Make me scream</h3><ul></ul></div>
+						</article>
+						<article class="frame" data-mood="think">
+							<svg viewBox="0 0 400 400" aria-hidden="true">
+								<path class="turn a" d="M60 60h280v280H60z"/><path class="turn b white" d="M100 100h200v200H100z"/><path class="turn a red" d="M135 135h130v130H135z"/><path class="turn b" d="M165 165h70v70h-70z"/>
+							</svg>
+							<div><h3>Make me think</h3><ul></ul></div>
+						</article>
+						<article class="frame" data-mood="escape">
+							<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+								<circle class="sun white" cx="200" cy="190" r="92"/>
+								<path class="far red" d="M-60 290q110-120 230-30t290-50v200H-60z"/><path class="near" d="M-60 340q160-90 270-20t250-20v110H-60z"/>
+							</svg>
+							<div><h3>Take me away</h3><ul></ul></div>
+						</article>
+						<article class="frame" data-mood="cry">
+							<svg viewBox="0 0 400 400" aria-hidden="true">
+								<g class="lift"><path class="string" d="M200 270 130 120M200 270 200 90M200 270 272 126M200 270 165 170M200 270 238 176"/><ellipse class="red" cx="130" cy="100" rx="34" ry="42"/><ellipse class="white" cx="200" cy="66" rx="34" ry="42"/><ellipse cx="272" cy="104" rx="34" ry="42"/><ellipse class="gold" cx="164" cy="150" rx="28" ry="35"/><ellipse class="red" cx="238" cy="156" rx="28" ry="35"/>
+								<path d="M140 310l60-50 60 50z"/><path class="white" d="M154 310h92v56h-92z"/><path class="red" d="M188 330h24v36h-24z"/></g>
+							</svg>
+							<div><h3>Make me cry</h3><ul></ul></div>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="favoritesSection" class="band favorites">
 			<h2>Favorites</h2>
+			<p id="noFavorites">Nothing saved yet. Tap the heart on any movie to keep it here.</p>
 			<div id="favorites" class="grid"></div>
 		</section>
 	</main>
 
+	<footer>Movie data from OMDb. Streaming data from TMDB and JustWatch.</footer>
+
+	<!-- copied by app.js once for every movie -->
 	<template id="cardTemplate">
-		<div class="card">
-			<img class="poster" src="" alt="poster"/>
-			<div class="meta">
-				<h3 class="title"></h3>
-				<p class="year"></p>
-			</div>
-			<div class="actions">
-				<button class="details">Details</button>
-				<button class="fav">❤</button>
-			</div>
-		</div>
+		<article class="card">
+			<button class="open">
+				<span class="poster"></span>
+				<span class="title"></span>
+				<span class="year"></span>
+			</button>
+			<button class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.4a5.4 5.4 0 0 1 7.7-7.6l.8.8.8-.8a5.4 5.4 0 0 1 7.7 7.6z"/></svg></button>
+		</article>
 	</template>
 
+	<!-- the browser handles focus, the escape key and the backdrop for <dialog> -->
+	<dialog id="details" aria-labelledby="detailsTitle">
+		<button class="close" aria-label="Close">&times;</button>
+		<div class="poster"></div>
+		<div class="info">
+			<h2 id="detailsTitle"></h2>
+			<p id="detailsFacts"></p>
+			<dl id="detailsRatings"></dl>
+			<p id="detailsPlot"></p>
+			<button id="detailsSave" class="button"></button>
+		</div>
+	</dialog>
+
+	<script src="picks.js"></script>
 	<script src="app.js"></script>
+	<script src="motion.js"></script>
 </body>
 </html>
-
